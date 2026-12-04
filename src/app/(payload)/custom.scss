@@ -1,0 +1,31 @@
+// .dashboard {
+//   background-color: red;
+// }
+
+@layer payload-default {
+
+  // my styles within the Payload specificity
+  /* Hide the default Payload logo inside the login */
+  .login__brand svg {
+    display: none !important;
+  }
+
+  /* Insert your own logo using background image */
+  .login__brand::before {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 60px;
+    background-image: url('/api/media/file/eveready-logo.png');
+    /* 👈 Path to your custom logo */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 auto;
+  }
+
+  // .doc-controls__content {
+  //   display: block;
+  //   border: 5px solid red;
+  // }
+}
