@@ -1,5 +1,5 @@
 // storage-adapter-import-placeholder
-import dns from 'dns'
+import dns from 'node:dns'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { payloadCloudPlugin } from '@payloadcms/payload-cloud'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -109,8 +109,6 @@ import { ProjectSushasthya } from './collections/Pages/SustainabilityPages/Proje
 import { PowerBanksPage } from './collections/Pages/MobileAccessories/PowerBanksPage'
 import { ChargingCablesPage } from './collections/Pages/MobileAccessories/ChargingCablesPage'
 import { ChargersPage } from './collections/Pages/MobileAccessories/ChargersPage'
-import { DailyCarryPage } from './collections/Pages/MobileAccessories/DailyCarryPage'
-import { AboutDummy } from './collections/Pages/AboutDummy'
 import { ProjectGoGreen } from './collections/Pages/SustainabilityPages/ProjectGoGreen'
 import { SwitchGear } from './collections/Pages/HomeElectricalsPage/SwitchGear'
 import { Wires } from './collections/Pages/HomeElectricalsPage/Wires'
@@ -152,21 +150,19 @@ import { LightingProductChargingTime } from './collections/Products/ConsumerLigh
 import { LightingProductBase } from './collections/Products/ConsumerLightingFilters/LightingProductBase'
 import { LightingProductShape } from './collections/Products/ConsumerLightingFilters/LightingProductShape'
 import { LightingProductFit } from './collections/Products/ConsumerLightingFilters/LightingProductFit'
-import { liquidVaporiserCategoryPage } from './collections/Pages/LiquidVaporiserCategoryPage'
 import { LiquidVaporiserProducts } from './collections/Products/ProductCollection/LiquidVaporiserProducts'
 import { PrivacyPolicyPages } from './collections/Pages/PrivacyPolicyPage'
-import { LiquidVaporiserPage } from './collections/Pages/liquidvapouriserpage'
 import { MosquitoRacquetLiquidVaporiserProducts } from './collections/Products/ProductCollection/MosquitoRacquetLiquidVaporiserProducts'
-import { MosquitoRacquetLiquidVaporiserPage } from './collections/Pages/MosquitoRacquetLiquidVaporiser';
+import { MosquitoRacquetLiquidVaporiserPage } from './collections/Pages/MosquitoRacquetLiquidVaporiser'
+import { LiquidVaporiserPage } from './collections/Pages/LiquidVaporiserPage'
+import { LiquidVaporiserMultiLanguagePage } from './collections/Pages/liquidvapourisermultilanguagepage'
+import { LvAddress } from './collections/Pages/LiquidVaporiser/LvAddress'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
-
-// Force a public DNS resolver for the SRV lookup used by mongodb+srv:// URIs.
-// Some ISPs/VPNs/corporate networks block or fail SRV record queries against the
-// default OS resolver, which surfaces as "querySrv ECONNREFUSED _mongodb._tcp...".
-// Setting explicit resolvers here works around that without touching OS network settings.
-dns.setServers(['8.8.8.8', '1.1.1.1'])
+if (process.env.NODE_ENV === 'development') {
+  dns.setServers(['8.8.8.8', '8.8.4.4'])
+}
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -275,8 +271,6 @@ export default buildConfig({
     PowerBanksPage,
     ChargingCablesPage,
     ChargersPage,
-    DailyCarryPage,
-    AboutDummy,
     SwitchGear,
     Wires,
     InvestorsInformationPages,
@@ -315,11 +309,12 @@ export default buildConfig({
     LightingProductBase,
     LightingProductShape,
     LightingProductFit,
-    LiquidVaporiserPage,
     PrivacyPolicyPages,
-    liquidVaporiserCategoryPage,
+    LiquidVaporiserPage,
+    LiquidVaporiserMultiLanguagePage,
     MosquitoRacquetLiquidVaporiserProducts,
     MosquitoRacquetLiquidVaporiserPage,
+    LvAddress,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

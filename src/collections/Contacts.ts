@@ -13,7 +13,7 @@ export const Contacts: CollectionConfig = {
     group: 'Form',
   },
    access: {
-    create: Createpermission({ collection: 'contacts' }),
+    create: Createpermission({collection:"contacts"}),
     read: Readpermission({ collection: 'contacts' }),
     update: Updatepermission({ collection: 'contacts' }),
     delete: Deletepermission({ collection: 'contacts' }),

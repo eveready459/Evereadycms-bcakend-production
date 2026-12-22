@@ -184,18 +184,40 @@ export const SubMenu: CollectionConfig = {
       defaultValue: false,
     },
     {
+      name: 'disableRedirect',
+      type: 'checkbox',
+      label: 'Disable Redirection?',
+      defaultValue: false,
+    },
+    {
       name: 'link',
       type: 'text',
       label: 'URL',
       defaultValue: '',
       admin: {
         placeholder: 'Enter URL for the menu item',
+        condition: (data) => !data?.disableRedirect,
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value, data }) => {
+            if (data?.disableRedirect) {
+              return '#'
+            }
+            return value
+          },
+        ],
       },
       validate: (
         value: string | string[] | null | undefined,
         { data }: { data?: any },
       ): string | true => {
-        if (data?.isParent) return true
+        if (data?.disableRedirect) {
+          if (value !== '#') {
+            return 'When redirection is disabled, the URL must be "#"'
+          }
+          return true
+        }
         if (data?.isInternal) {
           if (typeof value !== 'string' || !value.startsWith('/')) {
             return 'Internal URLs must start with a forward slash, e.g., /about-us'

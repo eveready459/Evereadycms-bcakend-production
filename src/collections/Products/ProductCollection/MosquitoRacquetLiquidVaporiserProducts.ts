@@ -31,7 +31,8 @@ export const MosquitoRacquetLiquidVaporiserProducts: CollectionConfig = {
   },
   access: {
     create: Createpermission({ collection: 'mosquitoRacquet-liquidVaporiser-products' }),
-    read: Readpermission({ collection: 'mosquitoRacquet-liquidVaporiser-products' }),
+    // read: Readpermission({ collection: 'mosquitoRacquet-liquidVaporiser-products' }),
+    read: () => false,
     update: Updatepermission({ collection: 'mosquitoRacquet-liquidVaporiser-products' }),
     delete: Deletepermission({ collection: 'mosquitoRacquet-liquidVaporiser-products' }),
   },

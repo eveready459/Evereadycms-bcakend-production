@@ -30,7 +30,7 @@ export const MosquitoRacquetProducts: CollectionConfig = {
   access: {
     create: Createpermission({ collection: 'mosquitoRacquet-products' }),
     // read: Readpermission({ collection: 'mosquitoRacquet-products' }),
-    read:()=>false,
+    read:()=>true,
     update: Updatepermission({ collection: 'mosquitoRacquet-products' }),
     delete: Deletepermission({ collection: 'mosquitoRacquet-products' }),
   },

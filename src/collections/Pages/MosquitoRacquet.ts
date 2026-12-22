@@ -16,7 +16,7 @@ export const MosquitoRacquetPage: CollectionConfig = {
   access: {
     create: Createpermission({ collection: 'mosquitoRacquetPage' }),
     // read: Readpermission({ collection: 'mosquitoRacquetPage' }),
-    read: () => false,
+    read: () => true,
     update: Updatepermission({ collection: 'mosquitoRacquetPage' }),
     delete: Deletepermission({ collection: 'mosquitoRacquetPage' }),
   },

@@ -11,8 +11,8 @@ export const WarrentyForm: CollectionConfig = {
     defaultColumns: ['name', 'email', 'number', 'productCategory', 'status'],
     group: 'Form',
   },
-  access: {
-    create: () => true,
+   access: {
+    create: ()=>true,
     read: Readpermission({ collection: 'warrentyForm' }),
     update: Updatepermission({ collection: 'warrentyForm' }),
     delete: Deletepermission({ collection: 'warrentyForm' }),

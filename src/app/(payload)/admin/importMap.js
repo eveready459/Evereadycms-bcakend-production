@@ -116,7 +116,6 @@ import { default as default_27305b8f485783b1c54a1b6e083a6e8e } from 'src/collect
 import { default as default_9512883c7b751554234ceb707e62a8ef } from 'src/collections/Buttons/Publish/Sustainability/ProjectGoGreenPagePublishButton.tsx'
 import { default as default_fc6e4983a7c75aef3ae398041a9d9c1e } from 'src/collections/Buttons/Publish/Sustainability/ProjectSakshamPagePublishButton.tsx'
 import { default as default_97dff327f0ef1d640065c7346e1a4371 } from 'src/collections/Buttons/Publish/Sustainability/ProjectSushasthyaPagePublishButton.tsx'
-import { default as default_5fb1a00bc7557682d60b23e46e6058c9 } from 'src/collections/Buttons/Publish/Batteries/DailyCarryPagePublishButton.tsx'
 import { default as default_2cd9220676434f458da23e3c65759780 } from 'src/collections/Buttons/Publish/HomeElectricals/SwitchGearPagePublishButton.tsx'
 import { default as default_4c5237c42aba8b47af5eb88f9f7f4fe0 } from 'src/collections/Buttons/Publish/HomeElectricals/WiresPagePublishButton.tsx'
 import { default as default_361a964e67007838bbed50062f67974c } from 'src/collections/Buttons/Publish/InvestorsInformationPagePublishButton.tsx'
@@ -149,14 +148,14 @@ import { default as default_40f207efcd184bda309c4e5aa74c3c93 } from 'src/collect
 import { default as default_9dcb28d09034a7d719294421c31e74f1 } from 'src/collections/Buttons/StatusToggle/Products/Lighting/Filters/LightingProductBaseActiveButton.tsx'
 import { default as default_d5488cf3290e57e5041a3aa3aec4e1f3 } from 'src/collections/Buttons/StatusToggle/Products/Lighting/Filters/LightingProductShapeActiveButton.tsx'
 import { default as default_38d7cf321f25a4d9e930ae4db958b786 } from 'src/collections/Buttons/StatusToggle/Products/Lighting/Filters/LightingProductFitActiveButton.tsx'
-import { default as default_7498d63275939be8379a681670e937a5 } from 'src/collections/Buttons/Publish/LiquidVaporiserPagePublishButton.tsx'
 import { default as default_5231fe6c321bdcfc5c079b0d103915ac } from 'src/collections/Buttons/Publish/PrivacyPolicyPagePublishButton.tsx'
-import { default as default_0d461d150da88dadfd21a423b3b50ae0 } from 'src/collections/Buttons/Publish/LiquidVaporiserCategoryPagePublishButton.tsx'
+import { default as default_7498d63275939be8379a681670e937a5 } from 'src/collections/Buttons/Publish/LiquidVaporiserPagePublishButton.tsx'
+import { default as default_26c71b9d43d9a71c311d40f5e8ec6538 } from 'src/collections/Buttons/Publish/LiquidVaporiserMultiLanguagePagePublishButton.tsx'
 import { default as default_7b18e7d7c7b0ba6601a0157e0e596975 } from 'src/collections/Buttons/StatusToggle/Products/MosquitoRacquetLiquidVaporiser/MosquitoRacquetLiquidVaporiserProductActiveButton.tsx'
 import { default as default_0eafc1325a366dce9203b319dbfeb453 } from 'src/collections/Buttons/BulkUpload/MosquitoRacquetLiquidVaporiserBulkUploadButton.tsx'
 import { default as default_75687b8917d9fbe15cafe664f471e420 } from 'src/collections/Buttons/Publish/MosquitoRacquetLiquidVaporiserPagePublishButton.tsx'
-import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -278,7 +277,6 @@ export const importMap = {
   "src/collections/Buttons/Publish/Sustainability/ProjectGoGreenPagePublishButton.tsx#default": default_9512883c7b751554234ceb707e62a8ef,
   "src/collections/Buttons/Publish/Sustainability/ProjectSakshamPagePublishButton.tsx#default": default_fc6e4983a7c75aef3ae398041a9d9c1e,
   "src/collections/Buttons/Publish/Sustainability/ProjectSushasthyaPagePublishButton.tsx#default": default_97dff327f0ef1d640065c7346e1a4371,
-  "src/collections/Buttons/Publish/Batteries/DailyCarryPagePublishButton.tsx#default": default_5fb1a00bc7557682d60b23e46e6058c9,
   "src/collections/Buttons/Publish/HomeElectricals/SwitchGearPagePublishButton.tsx#default": default_2cd9220676434f458da23e3c65759780,
   "src/collections/Buttons/Publish/HomeElectricals/WiresPagePublishButton.tsx#default": default_4c5237c42aba8b47af5eb88f9f7f4fe0,
   "src/collections/Buttons/Publish/InvestorsInformationPagePublishButton.tsx#default": default_361a964e67007838bbed50062f67974c,
@@ -311,12 +309,12 @@ export const importMap = {
   "src/collections/Buttons/StatusToggle/Products/Lighting/Filters/LightingProductBaseActiveButton.tsx#default": default_9dcb28d09034a7d719294421c31e74f1,
   "src/collections/Buttons/StatusToggle/Products/Lighting/Filters/LightingProductShapeActiveButton.tsx#default": default_d5488cf3290e57e5041a3aa3aec4e1f3,
   "src/collections/Buttons/StatusToggle/Products/Lighting/Filters/LightingProductFitActiveButton.tsx#default": default_38d7cf321f25a4d9e930ae4db958b786,
-  "src/collections/Buttons/Publish/LiquidVaporiserPagePublishButton.tsx#default": default_7498d63275939be8379a681670e937a5,
   "src/collections/Buttons/Publish/PrivacyPolicyPagePublishButton.tsx#default": default_5231fe6c321bdcfc5c079b0d103915ac,
-  "src/collections/Buttons/Publish/LiquidVaporiserCategoryPagePublishButton.tsx#default": default_0d461d150da88dadfd21a423b3b50ae0,
+  "src/collections/Buttons/Publish/LiquidVaporiserPagePublishButton.tsx#default": default_7498d63275939be8379a681670e937a5,
+  "src/collections/Buttons/Publish/LiquidVaporiserMultiLanguagePagePublishButton.tsx#default": default_26c71b9d43d9a71c311d40f5e8ec6538,
   "src/collections/Buttons/StatusToggle/Products/MosquitoRacquetLiquidVaporiser/MosquitoRacquetLiquidVaporiserProductActiveButton.tsx#default": default_7b18e7d7c7b0ba6601a0157e0e596975,
   "src/collections/Buttons/BulkUpload/MosquitoRacquetLiquidVaporiserBulkUploadButton.tsx#default": default_0eafc1325a366dce9203b319dbfeb453,
   "src/collections/Buttons/Publish/MosquitoRacquetLiquidVaporiserPagePublishButton.tsx#default": default_75687b8917d9fbe15cafe664f471e420,
-  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

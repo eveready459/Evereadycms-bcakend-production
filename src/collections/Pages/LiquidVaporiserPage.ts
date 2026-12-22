@@ -1,24 +1,29 @@
 import type { CollectionConfig } from 'payload'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import { BoldFeature, FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import {
+  
+  FixedToolbarFeature,
+  lexicalEditor,
+  HeadingFeature,
+} from '@payloadcms/richtext-lexical'
 import { Updatepermission } from '@/collections/Buttons/Admin/Permissions/update'
 import { Createpermission } from '@/collections/Buttons/Admin/Permissions/create'
-import { Readpermission } from '@/collections/Buttons/Admin/Permissions/read'
+// import { Readpermission } from '@/collections/Buttons/Admin/Permissions/read'
 import { Deletepermission } from '@/collections/Buttons/Admin/Permissions/delete'
 
-export const liquidVaporiserCategoryPage: CollectionConfig = {
-  slug: 'liquidVaporiserCategoryPage',
+export const LiquidVaporiserPage: CollectionConfig = {
+  slug: 'liquidVaporiserPage',
   admin: {
     defaultColumns: ['id', 'published'],
     group: 'Pages',
   },
   access: {
-    create: Createpermission({ collection: 'liquidVaporiserCategoryPage' }),
-    // read: Readpermission({ collection: 'liquidVaporiserCategoryPage' }),
-    read: () => false,
-    update: Updatepermission({ collection: 'liquidVaporiserCategoryPage' }),
-    delete: Deletepermission({ collection: 'liquidVaporiserCategoryPage' }),
+    create: Createpermission({ collection: 'liquidVaporiserPage' }),
+    // read: Readpermission({ collection: 'liquidVaporiserPage' }),
+    read: () => true,
+    update: Updatepermission({ collection: 'liquidVaporiserPage' }),
+    delete: Deletepermission({ collection: 'liquidVaporiserPage' }),
   },
   endpoints: [
     {
@@ -27,7 +32,7 @@ export const liquidVaporiserCategoryPage: CollectionConfig = {
       handler: async () => {
         const localPayload = await getPayload({ config })
         const documents = await localPayload.find({
-          collection: 'liquidVaporiserCategoryPage',
+          collection: 'liquidVaporiserPage',
           depth: 9,
           limit: 1,
           where: {
@@ -46,7 +51,7 @@ export const liquidVaporiserCategoryPage: CollectionConfig = {
         const payload = req.payload
 
         const allDocs = await payload.find({
-          collection: 'liquidVaporiserCategoryPage',
+          collection: 'liquidVaporiserPage',
           limit: 1,
         })
 
@@ -57,7 +62,7 @@ export const liquidVaporiserCategoryPage: CollectionConfig = {
 
         if (data.published === 'published') {
           const existingPublished = await payload.find({
-            collection: 'liquidVaporiserCategoryPage',
+            collection: 'liquidVaporiserPage',
             where: {
               published: { equals: 'published' },
             },
@@ -67,7 +72,7 @@ export const liquidVaporiserCategoryPage: CollectionConfig = {
           for (const doc of existingPublished.docs) {
             if (operation === 'create' || doc.id !== data.id) {
               await payload.update({
-                collection: 'liquidVaporiserCategoryPage',
+                collection: 'liquidVaporiserPage',
                 id: doc.id,
                 data: { published: 'draft' },
               })
@@ -213,8 +218,19 @@ export const liquidVaporiserCategoryPage: CollectionConfig = {
               name: 'categoryTypeName',
               label: 'Category Type Name',
               type: 'richText',
+              // editor: lexicalEditor({
+              //   features: () => [BoldFeature(), FixedToolbarFeature()],
+              // }),
               editor: lexicalEditor({
-                features: () => [BoldFeature(), FixedToolbarFeature()],
+                features: ({ defaultFeatures }) => [
+                  ...defaultFeatures.filter((feature) => feature.key !== 'heading'),
+
+                  HeadingFeature({
+                    enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+                  }),
+
+                  FixedToolbarFeature(),
+                ],
               }),
               // required: true,
             },
@@ -309,7 +325,7 @@ export const liquidVaporiserCategoryPage: CollectionConfig = {
       admin: {
         position: 'sidebar',
         components: {
-          Field: 'src/collections/Buttons/Publish/LiquidVaporiserCategoryPagePublishButton.tsx',
+          Field: 'src/collections/Buttons/Publish/LiquidVaporiserPagePublishButton.tsx',
         },
       },
     },

@@ -23,7 +23,7 @@ export const ContactUsPage: CollectionConfig = {
     group: 'Pages',
   },
   access: {
-    create: Createpermission({ collection: 'contactUsPage' }),
+    create:()=>true,
     read: Readpermission({ collection: 'contactUsPage' }),
     update: Updatepermission({ collection: 'contactUsPage' }),
     delete: Deletepermission({ collection: 'contactUsPage' }),

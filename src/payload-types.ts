@@ -166,8 +166,6 @@ export interface Config {
     powerBanksPage: PowerBanksPage;
     chargingCablesPage: ChargingCablesPage;
     chargerPage: ChargerPage;
-    dailyCarryPage: DailyCarryPage;
-    AboutDummy: AboutDummy;
     switchGear: SwitchGear;
     wires: Wire;
     investorsInformationPage: InvestorsInformationPage;
@@ -206,11 +204,12 @@ export interface Config {
     lightingProductBase: LightingProductBase;
     lightingProductShape: LightingProductShape;
     lightingProductFit: LightingProductFit;
-    liquidVaporiserPage: LiquidVaporiserPage;
     privacyPolicyPage: PrivacyPolicyPage;
-    liquidVaporiserCategoryPage: LiquidVaporiserCategoryPage;
+    liquidVaporiserPage: LiquidVaporiserPage;
+    liquidVaporiserMultiLanguagePage: LiquidVaporiserMultiLanguagePage;
     'mosquitoRacquet-liquidVaporiser-products': MosquitoRacquetLiquidVaporiserProduct;
     mosquitoRacquetLiquidVaporiserPage: MosquitoRacquetLiquidVaporiserPage;
+    lvAddress: LvAddress;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -317,8 +316,6 @@ export interface Config {
     powerBanksPage: PowerBanksPageSelect<false> | PowerBanksPageSelect<true>;
     chargingCablesPage: ChargingCablesPageSelect<false> | ChargingCablesPageSelect<true>;
     chargerPage: ChargerPageSelect<false> | ChargerPageSelect<true>;
-    dailyCarryPage: DailyCarryPageSelect<false> | DailyCarryPageSelect<true>;
-    AboutDummy: AboutDummySelect<false> | AboutDummySelect<true>;
     switchGear: SwitchGearSelect<false> | SwitchGearSelect<true>;
     wires: WiresSelect<false> | WiresSelect<true>;
     investorsInformationPage: InvestorsInformationPageSelect<false> | InvestorsInformationPageSelect<true>;
@@ -357,11 +354,12 @@ export interface Config {
     lightingProductBase: LightingProductBaseSelect<false> | LightingProductBaseSelect<true>;
     lightingProductShape: LightingProductShapeSelect<false> | LightingProductShapeSelect<true>;
     lightingProductFit: LightingProductFitSelect<false> | LightingProductFitSelect<true>;
-    liquidVaporiserPage: LiquidVaporiserPageSelect<false> | LiquidVaporiserPageSelect<true>;
     privacyPolicyPage: PrivacyPolicyPageSelect<false> | PrivacyPolicyPageSelect<true>;
-    liquidVaporiserCategoryPage: LiquidVaporiserCategoryPageSelect<false> | LiquidVaporiserCategoryPageSelect<true>;
+    liquidVaporiserPage: LiquidVaporiserPageSelect<false> | LiquidVaporiserPageSelect<true>;
+    liquidVaporiserMultiLanguagePage: LiquidVaporiserMultiLanguagePageSelect<false> | LiquidVaporiserMultiLanguagePageSelect<true>;
     'mosquitoRacquet-liquidVaporiser-products': MosquitoRacquetLiquidVaporiserProductsSelect<false> | MosquitoRacquetLiquidVaporiserProductsSelect<true>;
     mosquitoRacquetLiquidVaporiserPage: MosquitoRacquetLiquidVaporiserPageSelect<false> | MosquitoRacquetLiquidVaporiserPageSelect<true>;
+    lvAddress: LvAddressSelect<false> | LvAddressSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -418,11 +416,13 @@ export interface User {
   enableAPIKey?: boolean | null;
   apiKey?: string | null;
   apiKeyIndex?: string | null;
+  hasAPIKey?: boolean | null;
   email: string;
   resetPasswordToken?: string | null;
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -463,6 +463,7 @@ export interface Media {
   id: string;
   alt: string;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -531,6 +532,7 @@ export interface SubMenu {
       }[]
     | null;
   isInternal?: boolean | null;
+  disableRedirect?: boolean | null;
   link?: string | null;
   status?: string | null;
   updatedAt: string;
@@ -557,6 +559,7 @@ export interface IconMedia {
   id: string;
   alt: string;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -765,6 +768,7 @@ export interface BannerMedia {
   id: string;
   alt: string;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -903,6 +907,7 @@ export interface ProductsMedia {
   id: string;
   alt: string;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1749,6 +1754,7 @@ export interface TestimonialsMedia {
   id: string;
   alt: string;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1769,6 +1775,7 @@ export interface Document {
   id: string;
   alt: string;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1793,6 +1800,7 @@ export interface Contact {
   state?: string | null;
   position?: string | null;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -4701,6 +4709,7 @@ export interface WarrentyForm {
   product?: string | null;
   productCategory?: string | null;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -6252,61 +6261,6 @@ export interface ChargerPage {
    * Only one page can be published at a time.
    */
   published?: ('draft' | 'published') | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "dailyCarryPage".
- */
-export interface DailyCarryPage {
-  id: string;
-  bannerDetails: {
-    desktop: string | BannerMedia;
-    mobile: string | BannerMedia;
-  };
-  categoryHeadingOne?: string | null;
-  newLaunches: string | NewLaunch;
-  filters: {
-    color?: ('0000' | 'fff' | 'EE1C25') | null;
-    descColor?: ('000' | 'fff' | 'EE1C25') | null;
-    normalProductBg?: (string | null) | Media;
-    largeProductBg?: (string | null) | Media;
-    productTypelist: string | ProductType;
-    productCategory?: (string | null) | ProductCategory;
-    enableProductSubCategory?: boolean | null;
-    productSubCategoryFilterName?: string | null;
-    productSubCategoryList?:
-      | {
-          subCategoryList?: (string | null) | ProductSubCategory;
-          id?: string | null;
-        }[]
-      | null;
-    enableMah?: boolean | null;
-    mahFilterName?: string | null;
-    mahLists?: {
-      minMah?: number | null;
-      maxMah?: number | null;
-    };
-  };
-  keywords?: string | null;
-  /**
-   * Only one page can be published at a time.
-   */
-  published?: ('draft' | 'published') | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "AboutDummy".
- */
-export interface AboutDummy {
-  id: string;
-  title: string;
-  'sub-heading'?: string | null;
-  description?: string | null;
-  bannerImage?: (string | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -8466,6 +8420,7 @@ export interface DesignRequestForm {
   product?: string | null;
   comments?: string | null;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -8477,89 +8432,6 @@ export interface DesignRequestForm {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "liquidVaporiserPage".
- */
-export interface LiquidVaporiserPage {
-  id: string;
-  Headings?: {
-    heading?: string | null;
-    subHeading?: string | null;
-  };
-  chemicalComposition?:
-    | {
-        leftContent?: string | null;
-        rightContent?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  recommendataion?: string | null;
-  directionsToUse?: string | null;
-  storage?: string | null;
-  disposalOfContainers?:
-    | {
-        disposalPoints?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  precautions?:
-    | {
-        precautionsPoints?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  symptomsOfPoisoning?: string | null;
-  FirstAidPoints?:
-    | {
-        points?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  antidoteDetails?: string | null;
-  caution?: string | null;
-  productionDetails?:
-    | {
-        gtin?: number | null;
-        batchNumber?: string | null;
-        date: number;
-        id?: string | null;
-      }[]
-    | null;
-  expiryDate?: string | null;
-  marketedBy?: string | null;
-  address?: {
-    manufacturingAddress?: {
-      manufacturingAddressOne?: string | null;
-      manufacturingAddressTwo?: string | null;
-      manufacturingAddressThree?: string | null;
-      manufacturingAddressFour?: string | null;
-    };
-    registrationCertificateNo?: {
-      registrationCertificateNoOne?: string | null;
-      registrationCertificateNoTwo?: string | null;
-      registrationCertificateNoThree?: string | null;
-    };
-  };
-  pictogramImage?: (string | null) | Media;
-  basicDetails?: {
-    tollFreeNumber?: number | null;
-    email?: string | null;
-    url?: string | null;
-  };
-  slug?:
-    | {
-        value?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Only one page can be published at a time.
-   */
-  published?: ('draft' | 'published') | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -8595,9 +8467,9 @@ export interface PrivacyPolicyPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "liquidVaporiserCategoryPage".
+ * via the `definition` "liquidVaporiserPage".
  */
-export interface LiquidVaporiserCategoryPage {
+export interface LiquidVaporiserPage {
   id: string;
   bannerDetails: {
     desktop: string | BannerMedia;
@@ -8651,6 +8523,88 @@ export interface LiquidVaporiserCategoryPage {
    * Only one page can be published at a time.
    */
   published?: ('draft' | 'published') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "liquidVaporiserMultiLanguagePage".
+ */
+export interface LiquidVaporiserMultiLanguagePage {
+  id: string;
+  Headings?: {
+    heading?: string | null;
+    subHeading?: string | null;
+  };
+  chemicalComposition?:
+    | {
+        leftContent?: string | null;
+        rightContent?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  recommendataion?: string | null;
+  directionsToUse?: string | null;
+  storage?: string | null;
+  disposalOfContainers?:
+    | {
+        disposalPoints?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  precautions?:
+    | {
+        precautionsPoints?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  symptomsOfPoisoning?: string | null;
+  FirstAidPoints?:
+    | {
+        points?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  antidoteDetails?: string | null;
+  caution?: string | null;
+  productionDetails?:
+    | {
+        gtin?: number | null;
+        batchNumber?: string | null;
+        date: number;
+        address: string | LvAddress;
+        id?: string | null;
+      }[]
+    | null;
+  expiryDate?: string | null;
+  marketedBy?: string | null;
+  pictogramImage?: (string | null) | Media;
+  basicDetails?: {
+    tollFreeNumber?: number | null;
+    email?: string | null;
+    url?: string | null;
+  };
+  slug?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Only one page can be published at a time.
+   */
+  published?: ('draft' | 'published') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lvAddress".
+ */
+export interface LvAddress {
+  id: string;
+  manufacturingAddress?: string | null;
+  registrationCertificateNoDetails?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -9253,14 +9207,6 @@ export interface PayloadLockedDocument {
         value: string | ChargerPage;
       } | null)
     | ({
-        relationTo: 'dailyCarryPage';
-        value: string | DailyCarryPage;
-      } | null)
-    | ({
-        relationTo: 'AboutDummy';
-        value: string | AboutDummy;
-      } | null)
-    | ({
         relationTo: 'switchGear';
         value: string | SwitchGear;
       } | null)
@@ -9413,16 +9359,16 @@ export interface PayloadLockedDocument {
         value: string | LightingProductFit;
       } | null)
     | ({
-        relationTo: 'liquidVaporiserPage';
-        value: string | LiquidVaporiserPage;
-      } | null)
-    | ({
         relationTo: 'privacyPolicyPage';
         value: string | PrivacyPolicyPage;
       } | null)
     | ({
-        relationTo: 'liquidVaporiserCategoryPage';
-        value: string | LiquidVaporiserCategoryPage;
+        relationTo: 'liquidVaporiserPage';
+        value: string | LiquidVaporiserPage;
+      } | null)
+    | ({
+        relationTo: 'liquidVaporiserMultiLanguagePage';
+        value: string | LiquidVaporiserMultiLanguagePage;
       } | null)
     | ({
         relationTo: 'mosquitoRacquet-liquidVaporiser-products';
@@ -9431,6 +9377,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'mosquitoRacquetLiquidVaporiserPage';
         value: string | MosquitoRacquetLiquidVaporiserPage;
+      } | null)
+    | ({
+        relationTo: 'lvAddress';
+        value: string | LvAddress;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -9485,11 +9435,13 @@ export interface UsersSelect<T extends boolean = true> {
   enableAPIKey?: T;
   apiKey?: T;
   apiKeyIndex?: T;
+  hasAPIKey?: T;
   email?: T;
   resetPasswordToken?: T;
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -9507,6 +9459,7 @@ export interface UsersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -9572,6 +9525,7 @@ export interface SubMenuSelect<T extends boolean = true> {
         id?: T;
       };
   isInternal?: T;
+  disableRedirect?: T;
   link?: T;
   status?: T;
   updatedAt?: T;
@@ -10298,6 +10252,7 @@ export interface TestimonialSelect<T extends boolean = true> {
 export interface DocumentSelect<T extends boolean = true> {
   alt?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -10321,6 +10276,7 @@ export interface ContactsSelect<T extends boolean = true> {
   state?: T;
   position?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -10340,6 +10296,7 @@ export interface ContactsSelect<T extends boolean = true> {
 export interface BannerMediaSelect<T extends boolean = true> {
   alt?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -10359,6 +10316,7 @@ export interface BannerMediaSelect<T extends boolean = true> {
 export interface ProductsMediaSelect<T extends boolean = true> {
   alt?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -10378,6 +10336,7 @@ export interface ProductsMediaSelect<T extends boolean = true> {
 export interface IconMediaSelect<T extends boolean = true> {
   alt?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -10397,6 +10356,7 @@ export interface IconMediaSelect<T extends boolean = true> {
 export interface TestimonialsMediaSelect<T extends boolean = true> {
   alt?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -12973,6 +12933,7 @@ export interface WarrentyFormSelect<T extends boolean = true> {
   product?: T;
   productCategory?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -14256,62 +14217,6 @@ export interface ChargerPageSelect<T extends boolean = true> {
       };
   keywords?: T;
   published?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "dailyCarryPage_select".
- */
-export interface DailyCarryPageSelect<T extends boolean = true> {
-  bannerDetails?:
-    | T
-    | {
-        desktop?: T;
-        mobile?: T;
-      };
-  categoryHeadingOne?: T;
-  newLaunches?: T;
-  filters?:
-    | T
-    | {
-        color?: T;
-        descColor?: T;
-        normalProductBg?: T;
-        largeProductBg?: T;
-        productTypelist?: T;
-        productCategory?: T;
-        enableProductSubCategory?: T;
-        productSubCategoryFilterName?: T;
-        productSubCategoryList?:
-          | T
-          | {
-              subCategoryList?: T;
-              id?: T;
-            };
-        enableMah?: T;
-        mahFilterName?: T;
-        mahLists?:
-          | T
-          | {
-              minMah?: T;
-              maxMah?: T;
-            };
-      };
-  keywords?: T;
-  published?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "AboutDummy_select".
- */
-export interface AboutDummySelect<T extends boolean = true> {
-  title?: T;
-  'sub-heading'?: T;
-  description?: T;
-  bannerImage?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -16322,6 +16227,7 @@ export interface DesignRequestFormSelect<T extends boolean = true> {
   product?: T;
   comments?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -16401,9 +16307,74 @@ export interface LightingProductFitSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacyPolicyPage_select".
+ */
+export interface PrivacyPolicyPageSelect<T extends boolean = true> {
+  heading?:
+    | T
+    | {
+        headingOne?: T;
+        headingTwo?: T;
+      };
+  privacyPolicyContent?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "liquidVaporiserPage_select".
  */
 export interface LiquidVaporiserPageSelect<T extends boolean = true> {
+  bannerDetails?:
+    | T
+    | {
+        desktop?: T;
+        mobile?: T;
+      };
+  categoryHeadingOne?: T;
+  favoriteSnack?:
+    | T
+    | {
+        bannerImage?: T;
+        features?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  categoryType?:
+    | T
+    | {
+        categoryHeading?: T;
+        productsType?:
+          | T
+          | {
+              logoImage?: T;
+              bgImage?: T;
+              mobileBgImage?: T;
+              categoryImage?: T;
+              categoryTypeName?: T;
+              typeDescription?: T;
+              button?: T;
+              linkType?: T;
+              link?: T;
+              id?: T;
+            };
+      };
+  newLaunches?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "liquidVaporiserMultiLanguagePage_select".
+ */
+export interface LiquidVaporiserMultiLanguagePageSelect<T extends boolean = true> {
   Headings?:
     | T
     | {
@@ -16447,29 +16418,11 @@ export interface LiquidVaporiserPageSelect<T extends boolean = true> {
         gtin?: T;
         batchNumber?: T;
         date?: T;
+        address?: T;
         id?: T;
       };
   expiryDate?: T;
   marketedBy?: T;
-  address?:
-    | T
-    | {
-        manufacturingAddress?:
-          | T
-          | {
-              manufacturingAddressOne?: T;
-              manufacturingAddressTwo?: T;
-              manufacturingAddressThree?: T;
-              manufacturingAddressFour?: T;
-            };
-        registrationCertificateNo?:
-          | T
-          | {
-              registrationCertificateNoOne?: T;
-              registrationCertificateNoTwo?: T;
-              registrationCertificateNoThree?: T;
-            };
-      };
   pictogramImage?: T;
   basicDetails?:
     | T
@@ -16484,71 +16437,6 @@ export interface LiquidVaporiserPageSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
-  published?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "privacyPolicyPage_select".
- */
-export interface PrivacyPolicyPageSelect<T extends boolean = true> {
-  heading?:
-    | T
-    | {
-        headingOne?: T;
-        headingTwo?: T;
-      };
-  privacyPolicyContent?: T;
-  published?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "liquidVaporiserCategoryPage_select".
- */
-export interface LiquidVaporiserCategoryPageSelect<T extends boolean = true> {
-  bannerDetails?:
-    | T
-    | {
-        desktop?: T;
-        mobile?: T;
-      };
-  categoryHeadingOne?: T;
-  favoriteSnack?:
-    | T
-    | {
-        bannerImage?: T;
-        features?:
-          | T
-          | {
-              icon?: T;
-              title?: T;
-              description?: T;
-              id?: T;
-            };
-      };
-  categoryType?:
-    | T
-    | {
-        categoryHeading?: T;
-        productsType?:
-          | T
-          | {
-              logoImage?: T;
-              bgImage?: T;
-              mobileBgImage?: T;
-              categoryImage?: T;
-              categoryTypeName?: T;
-              typeDescription?: T;
-              button?: T;
-              linkType?: T;
-              link?: T;
-              id?: T;
-            };
-      };
-  newLaunches?: T;
   published?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -16704,6 +16592,16 @@ export interface MosquitoRacquetLiquidVaporiserPageSelect<T extends boolean = tr
             };
       };
   published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lvAddress_select".
+ */
+export interface LvAddressSelect<T extends boolean = true> {
+  manufacturingAddress?: T;
+  registrationCertificateNoDetails?: T;
   updatedAt?: T;
   createdAt?: T;
 }

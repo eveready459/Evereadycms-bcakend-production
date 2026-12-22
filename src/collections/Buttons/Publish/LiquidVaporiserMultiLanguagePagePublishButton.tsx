@@ -1,28 +1,25 @@
 'use client'
-
 import { useDocumentInfo, Button } from '@payloadcms/ui'
-import type { UIFieldClientComponent, UIFieldClientProps } from 'payload'
+import { UIFieldClientComponent, UIFieldClientProps } from 'payload'
 import { useEffect, useState } from 'react'
 
-const DailyCarryPagePublishButton: UIFieldClientComponent = (
-  _props: UIFieldClientProps,
+const LiquidVaporiserMultiLanguagePagePublishButton: UIFieldClientComponent = (
+  props: UIFieldClientProps,
 ) => {
   const { id, initialData } = useDocumentInfo()
   const [status, setStatus] = useState<'published' | 'draft' | null>(null)
 
   useEffect(() => {
     if (initialData?.published) {
-      setStatus(initialData.published as 'published' | 'draft')
+      setStatus(initialData.published)
     }
   }, [initialData])
 
-  const updatePublishedStatus = async (
-    publishedValue: 'published' | 'draft',
-  ) => {
+  const updatePublishedStatus = async (publishedValue: 'published' | 'draft') => {
     if (!id) return
 
     try {
-      const res = await fetch(`/api/dailyCarryPage/${id}`, {
+      const res = await fetch(`/api/liquidVaporiserMultiLanguagePage/${id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -36,20 +33,22 @@ const DailyCarryPagePublishButton: UIFieldClientComponent = (
         const error = await res.json()
         alert(`Failed to update: ${error?.message || res.statusText}`)
       }
-    } catch {
+    } catch (error) {
       alert('An unexpected error occurred.')
     }
   }
 
-  const isSaved = Boolean(id)
+  const isSaved = !!id
   const isPublished = status === 'published'
+  const isDraft = status === 'draft'
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      {isPublished ? (
+      {/* <h4>Global Setting Actions</h4> */}
+      {status === 'published' ? (
         <Button
           onClick={() => updatePublishedStatus('draft')}
-          disabled={!isSaved}
+          disabled={!isSaved || isDraft}
           buttonStyle="secondary"
         >
           Unpublish
@@ -57,7 +56,7 @@ const DailyCarryPagePublishButton: UIFieldClientComponent = (
       ) : (
         <Button
           onClick={() => updatePublishedStatus('published')}
-          disabled={!isSaved}
+          disabled={!isSaved || isPublished}
         >
           Publish
         </Button>
@@ -66,4 +65,4 @@ const DailyCarryPagePublishButton: UIFieldClientComponent = (
   )
 }
 
-export default DailyCarryPagePublishButton
+export default LiquidVaporiserMultiLanguagePagePublishButton

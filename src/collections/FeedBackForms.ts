@@ -12,7 +12,7 @@ export const FeedBackForms: CollectionConfig = {
     group: 'Form',
   },
   access: {
-    create: Createpermission({ collection: 'feedbackForm' }),
+    create:Createpermission({collection:"feedbackForm"}),
     read: Readpermission({ collection: 'feedbackForm' }),
     update: Updatepermission({ collection: 'feedbackForm' }),
     delete: Deletepermission({ collection: 'feedbackForm' }),

@@ -17,7 +17,7 @@ export const LiquidVaporiserProducts: CollectionConfig = {
   access: {
     create: Createpermission({ collection: 'liquidVaporiser-products' }),
     // read: Readpermission({ collection: 'liquidVaporiser-products' }),
-    read: () => false,
+    read: () => true,
     update: Updatepermission({ collection: 'liquidVaporiser-products' }),
     delete: Deletepermission({ collection: 'liquidVaporiser-products' }),
   },

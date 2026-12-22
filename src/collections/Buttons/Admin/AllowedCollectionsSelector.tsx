@@ -77,9 +77,9 @@ const collectionHierarchy: Record<string, HierarchyNode> = {
       ],
       Appliances: ['appliances-accessories-products', 'appliancesProductTypes'],
       MobileAccessories: ['mobile-accessories-products'],
-      MosquitoRacquetLiquidVaporiser: ['mosquitoRacquet-liquidVaporiser-products'],
-      // MosquitoRacquet: ['mosquitoRacquet-products'],
-      // LiquidVaporiser:['liquidVaporiser-products']
+      // MosquitoRacquetLiquidVaporiser: ['mosquitoRacquet-liquidVaporiser-products'],
+      MosquitoRacquet: ['mosquitoRacquet-products'],
+      LiquidVaporiser: ['liquidVaporiser-products'],
     },
 
     CommonProductAttributes: [
@@ -156,7 +156,7 @@ const collectionHierarchy: Record<string, HierarchyNode> = {
 
     ApplicancesAndAccessories: ['accessories', 'appliances', 'emergencyRangeAppliances'],
 
-    MobileAccessories: ['powerBanksPage', 'chargingCablesPage', 'chargerPage', 'dailyCarryPage'],
+    MobileAccessories: ['powerBanksPage', 'chargingCablesPage', 'chargerPage'],
 
     ConsumerLightingSubProductPages: [
       'consumerLightingPage',
@@ -183,7 +183,7 @@ const collectionHierarchy: Record<string, HierarchyNode> = {
       'outdoorProfessionalLighting',
     ],
 
-    LiquidVapouriserProducts: ['liquidVapouriserPage'],
+    LiquidVapouriserMultiLanguagePage: ['liquidVaporiserMultiLanguagePage','lvAddress'],
 
     AboutUsSubPages: [
       'boardOfDirectorsPage',

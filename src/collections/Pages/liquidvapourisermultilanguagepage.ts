@@ -6,17 +6,17 @@ import { Createpermission } from '@/collections/Buttons/Admin/Permissions/create
 import { Readpermission } from '@/collections/Buttons/Admin/Permissions/read'
 import { Deletepermission } from '@/collections/Buttons/Admin/Permissions/delete'
 
-export const LiquidVaporiserPage: CollectionConfig = {
-  slug: 'liquidVaporiserPage',
+export const LiquidVaporiserMultiLanguagePage: CollectionConfig = {
+  slug: 'liquidVaporiserMultiLanguagePage',
   admin: {
     defaultColumns: ['published', 'id'],
-    group: 'Pages',
+    group: 'Liquid Vaporiser MultiLanguage Page',
   },
   access: {
-    create: Createpermission({ collection: 'liquidVaporiserPage' }),
-    read: Readpermission({ collection: 'liquidVaporiserPage' }),
-    update: Updatepermission({ collection: 'liquidVaporiserPage' }),
-    delete: Deletepermission({ collection: 'liquidVaporiserPage' }),
+    create: Createpermission({ collection: 'liquidVaporiserMultiLanguagePage' }),
+    read: Readpermission({ collection: 'liquidVaporiserMultiLanguagePage' }),
+    update: Updatepermission({ collection: 'liquidVaporiserMultiLanguagePage' }),
+    delete: Deletepermission({ collection: 'liquidVaporiserMultiLanguagePage' }),
   },
   endpoints: [
     {
@@ -32,7 +32,7 @@ export const LiquidVaporiserPage: CollectionConfig = {
 
         const localPayload = await getPayload({ config })
         const documents = await localPayload.find({
-          collection: 'liquidVaporiserPage',
+          collection: 'liquidVaporiserMultiLanguagePage',
           depth: 2,
           limit: 1,
           locale: safeLocale,
@@ -54,7 +54,7 @@ export const LiquidVaporiserPage: CollectionConfig = {
       handler: async (req) => {
         const localPayload = await getPayload({ config })
         const documents = await localPayload.find({
-          collection: 'liquidVaporiserPage',
+          collection: 'liquidVaporiserMultiLanguagePage',
           depth: 2,
           limit: 1,
           locale: 'en',
@@ -96,7 +96,7 @@ export const LiquidVaporiserPage: CollectionConfig = {
 
         // ---------------- EXISTING LOGIC ----------------
         const allDocs = await payload.find({
-          collection: 'liquidVaporiserPage',
+          collection: 'liquidVaporiserMultiLanguagePage',
           limit: 1,
         })
 
@@ -107,7 +107,7 @@ export const LiquidVaporiserPage: CollectionConfig = {
 
         if (data.published === 'published') {
           const existingPublished = await payload.find({
-            collection: 'liquidVaporiserPage',
+            collection: 'liquidVaporiserMultiLanguagePage',
             where: {
               published: { equals: 'published' },
             },
@@ -117,7 +117,7 @@ export const LiquidVaporiserPage: CollectionConfig = {
           for (const doc of existingPublished.docs) {
             if (operation === 'create' || operation === 'update') {
               await payload.update({
-                collection: 'liquidVaporiserPage',
+                collection: 'liquidVaporiserMultiLanguagePage',
                 id: doc.id,
                 data: { published: 'draft' },
               })
@@ -304,6 +304,16 @@ export const LiquidVaporiserPage: CollectionConfig = {
             ],
           },
         },
+        {
+          type: 'relationship',
+          name: 'address',
+          required: true,
+          relationTo: 'lvAddress',
+          label: 'Select Address Details',
+          admin: {
+            appearance: 'drawer',
+          },
+        },
       ],
     },
     {
@@ -317,69 +327,6 @@ export const LiquidVaporiserPage: CollectionConfig = {
       name: 'marketedBy',
       label: 'Enter Content For Marketed By Section',
       localized: true,
-    },
-    {
-      type: 'group',
-      name: 'address',
-      label: 'Enter Content For Address Section',
-      fields: [
-        {
-          type: 'group',
-          name: 'manufacturingAddress',
-          label: 'Enter Manufacturing Address',
-          fields: [
-            {
-              type: 'text',
-              name: 'manufacturingAddressOne',
-              label: 'Enter Content For Manufacturing Address Part One',
-              localized: true,
-            },
-            {
-              type: 'text',
-              name: 'manufacturingAddressTwo',
-              label: 'Enter Content For Manufacturing Address Part Two',
-              localized: true,
-            },
-            {
-              type: 'text',
-              name: 'manufacturingAddressThree',
-              label: 'Enter Content For Manufacturing Address Part Three',
-              localized: true,
-            },
-            {
-              type: 'text',
-              name: 'manufacturingAddressFour',
-              label: 'Enter Content For Manufacturing Address Part Four',
-              localized: true,
-            },
-          ],
-        },
-        {
-          type: 'group',
-          name: 'registrationCertificateNo',
-          label: 'Enter Registration Certificate No Details',
-          fields: [
-            {
-              type: 'text',
-              name: 'registrationCertificateNoOne',
-              label: 'Enter Content For Manufacturing Address Part One',
-              localized: true,
-            },
-            {
-              type: 'text',
-              name: 'registrationCertificateNoTwo',
-              label: 'Enter Content For Manufacturing Address Part Two',
-              localized: true,
-            },
-            {
-              type: 'text',
-              name: 'registrationCertificateNoThree',
-              label: 'Enter Content For Manufacturing Address Part Three',
-              localized: true,
-            },
-          ],
-        },
-      ],
     },
     {
       type: 'upload',
@@ -437,7 +384,6 @@ export const LiquidVaporiserPage: CollectionConfig = {
         description: 'Only one page can be published at a time.',
       },
     },
-
     {
       type: 'ui',
       name: 'publishControl',
@@ -445,7 +391,8 @@ export const LiquidVaporiserPage: CollectionConfig = {
       admin: {
         position: 'sidebar',
         components: {
-          Field: 'src/collections/Buttons/Publish/LiquidVaporiserPagePublishButton.tsx',
+          Field:
+            'src/collections/Buttons/Publish/LiquidVaporiserMultiLanguagePagePublishButton.tsx',
         },
       },
     },

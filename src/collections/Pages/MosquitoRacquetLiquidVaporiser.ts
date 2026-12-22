@@ -15,7 +15,8 @@ export const MosquitoRacquetLiquidVaporiserPage: CollectionConfig = {
   },
   access: {
     create: Createpermission({ collection: 'mosquitoRacquetLiquidVaporiserPage' }),
-    read: Readpermission({ collection: 'mosquitoRacquetLiquidVaporiserPage' }),
+    // read: Readpermission({ collection: 'mosquitoRacquetLiquidVaporiserPage' }),
+    read: () => false,
     update: Updatepermission({ collection: 'mosquitoRacquetLiquidVaporiserPage' }),
     delete: Deletepermission({ collection: 'mosquitoRacquetLiquidVaporiserPage' }),
   },
@@ -430,7 +431,8 @@ export const MosquitoRacquetLiquidVaporiserPage: CollectionConfig = {
       admin: {
         position: 'sidebar',
         components: {
-          Field: 'src/collections/Buttons/Publish/MosquitoRacquetLiquidVaporiserPagePublishButton.tsx',
+          Field:
+            'src/collections/Buttons/Publish/MosquitoRacquetLiquidVaporiserPagePublishButton.tsx',
         },
       },
     },
